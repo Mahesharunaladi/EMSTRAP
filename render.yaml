@@ -20,7 +20,7 @@ services:
       - key: SMTP_PORT
         value: 465
       - key: SMTP_SECURE
-        value: true
+        value: "true"
       - key: SMTP_USER
         value: emstrapcontacts@gmail.com
       - key: SMTP_PASSWORD

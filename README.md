@@ -1,20 +1,51 @@
-# EMSTRAP
-A full-stack emergency response and ambulance booking platform that enables real-time emergency reporting, ambulance dispatch, hospital coordination, police assistance, and scheduled ambulance bookings.
+# EmSTraP — Emergency Medical Services & Ambulance Booking Platform
 
-Frontend app is located in `frontend/`. Run `cd frontend && npm install && npm run dev` to start it.
+EmSTraP is a full-stack emergency response and private ambulance booking platform with dedicated portals for Citizens, Ambulance Drivers (Government & Private), Police Command, and Hospital ER teams.
 
-The police command dashboard runs separately at `http://localhost:5174`. Start it from `frontend/` with `npm run dev:police`.
+## Architecture & Top-Level Directories
 
-The driver portal and dashboard run separately at `http://localhost:5175`. Start them from `frontend/` with `npm run dev:driver`.
+- `backend/` — Node.js + Express + Socket.IO + MongoDB Atlas dual-database API (`EMSTRAP-Emergency` & `EMSTRAP-Booking`)
+- `frontend/` — React + Vite + Tailwind CSS mobile & web portal (Citizen, Driver, and Police Mobile)
+- `police-web/` — Standalone Police Command Web Portal
+- `hospital-web/` — Standalone Hospital ER & Trauma Command Web Portal
+- `android/` — Android native WebView/Compose wrapper with `user`, `driver`, and `police` product flavors
 
-Backend API and Socket.IO server is located in `backend/`. Copy the Atlas, JWT, and SMTP values into `backend/.env`, then run `cd backend && npm install && npm run dev`.
+---
 
-Authentication endpoints are available under `/api/auth`: registration sends a real six-digit email verification code, verification issues an HttpOnly JWT cookie, login requires a verified email, and `/me` restores the current session. For Gmail SMTP, use an App Password rather than your normal account password.
+## Local Development Setup
 
-The backend uses separate `EMSTRAP-Emergency` and `EMSTRAP-Booking` Mongoose connections. The emergency socket gateway supports `join_room`, `driver_location_update`, `emergency_sos_triggered`, and the frontend-compatible `emergency:dispatch` event.
+### 1. Backend API & Socket.IO Server (`backend/`)
+```bash
+cd backend && npm install && npm run dev
+```
 
-## Native Android app
+### 2. Mobile & User/Driver/Police Frontend (`frontend/`)
+```bash
+cd frontend && npm install && npm run dev
+```
 
-The Jetpack Compose Android client is in `android/`. Open that directory in Android Studio and sync the Gradle project. It includes account registration, email-code verification, sign-in, session restore, sign-out, and an SOS map dashboard. The Android client stores the backend's HttpOnly session cookie encrypted with Android Keystore, uses it for authenticated Socket.IO dispatch, and receives emergency-specific driver assignment/location updates.
+### 3. Police Web Command Portal (`police-web/`)
+```bash
+cd police-web && npm install && npm run dev
+```
+- **Login Credentials:** `police.hq@emstrap.gov.in` / `Police@123`
 
-Install Android SDK Platform 35 and open the `android/` directory in Android Studio. Set the Google Maps Android SDK key in Gradle arguments as `-PmapsApiKey=YOUR_KEY`. The default backend URL is `http://10.0.2.2:5001` for an Android emulator connecting to a backend on the host machine. For a physical device, set `-PbackendBaseUrl=http://YOUR_COMPUTER_LAN_IP:5001`; use HTTPS for a production deployment. Registration email verification requires the backend database and SMTP settings to be configured. Build an APK from Android Studio with **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+### 4. Hospital Web ER Portal (`hospital-web/`)
+```bash
+cd hospital-web && npm install && npm run dev
+```
+- **Login Credentials:** `hospital.hq@emstrap.gov.in` / `Hospital@123`
+
+---
+
+## Building the Android APKs
+
+```bash
+cd frontend && npm run build
+cd ../android && ./gradlew assembleDebug
+```
+
+Or use the root build script to assemble all 3 flavor APKs (`EmSTraP-User.apk`, `EmSTraP-Driver.apk`, `EmSTraP-Police.apk`):
+```bash
+./build-apk.sh
+```

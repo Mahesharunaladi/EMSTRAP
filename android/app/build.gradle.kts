@@ -24,7 +24,7 @@ android {
         applicationId = "com.example.emstrap"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = 2
         versionName = "1.0"
         manifestPlaceholders["mapsApiKey"] = mapsApiKey
         manifestPlaceholders["appName"] = "EmSTraP"
